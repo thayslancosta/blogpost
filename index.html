@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Soft Skills em Tecnologia</title>
+
+    <style>
+        /* --- 1. CONFIGURAÇÃO (Variáveis Neobrutalistas) --- */
+        :root {
+            /* Modo Claro (Padrão) */
+            --bg-color: #F4F4F4;
+            --text-color: #0A0A0A;
+            --card-bg: #FFFFFF;
+            --primary-accent: #FFD700; /* Amarelo Vibrante */
+            --secondary-accent: #007BFF; /* Azul Vibrante */
+            --border-style: 3px solid var(--text-color);
+            --box-shadow-style: 8px 8px 0px var(--text-color);
+        }
+
+        body.dark-mode {
+            /* Modo Escuro */
+            --bg-color: #1a1a1a;
+            --text-color: #F4F4F4;
+            --card-bg: #2b2b2b;
+            --box-shadow-style: 8px 8px 0px var(--primary-accent);
+        }
+
+        /* --- 2. ESTILOS GLOBAIS --- */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 24px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            display: inline-block;
+            background-color: var(--primary-accent);
+            color: #0A0A0A; /* Texto sempre escuro no acento amarelo */
+            padding: 8px 16px;
+            border: var(--border-style);
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            text-decoration: underline;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style-type: '» ';
+            padding-left: 20px;
+        }
+
+        /* --- 3. COMPONENTES NEOBRUTALISTAS --- */
+
+        /* O "Card" principal do blog */
+        .card {
+            background-color: var(--card-bg);
+            border: var(--border-style);
+            border-radius: 12px;
+            box-shadow: var(--box-shadow-style);
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Imagens */
+        img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: var(--border-style);
+            margin-bottom: 24px;
+        }
+
+        /* Botão de Tema */
+        .theme-toggle {
+            display: block;
+            margin: 0 auto 40px auto;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 12px 20px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: var(--border-style);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow-style);
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px var(--text-color);
+        }
+        
+        body.dark-mode .theme-toggle:hover {
+             box-shadow: 4px 4px 0px var(--primary-accent);
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+        
+        /* --- 4. ANIMAÇÃO DE SCROLL (JS) --- */
+        .fade-in-section {
+            /* Começa invisível e levemente para baixo */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            /* Estado final visível */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <main>
+
+        <header>
+            <h1>Soft Skills x Hard Skills</h1>
+            <button class="theme-toggle" id="theme-toggle">
+                Alternar Tema (Light/Dark)
+            </button>
+        </header>
+
+        <section class="card fade-in-section" style="margin-bottom: 40px;">
+            <h2>Equipe</h2>
+            <ul>
+                <li>Thayslan Costa</li>
+                <li>Walter Luan</li>
+                <li>Pedro Henrique</li>
+                <li>Ramon Trindade</li>
+                <li>João Vitor</li>
+                <li>João Amaral</li>
+            </ul>
+        </section>
+        <article>
+            <section class="card fade-in-section">
+                <h2>Por que só programar não basta?</h2>
+                <img src="img/img1.jpg" alt="Pessoa programando em um notebook em uma mesa moderna.">
+                
+                <p>O avanço da tecnologia e a velocidade com que novas ferramentas e linguagens surgem transformaram Ο mercado de trabalho em um ambiente altamente dinâmico e competitivo.</p>
+                <p>Na área de Tl, dominar frameworks, linguagens e metodologias ágeis é, sem dúvida, essencial, mas já não é o suficiente para se destacar. Atualmente, o mercado de trabalho demanda profissionais que, além de dominar a parte técnica, saibam trabalhar bem em equipe, comunicar ideias com clareza e lidar com desafios de forma equilibrada e colaborativa.</p>
+                <p>Essas capacidades, conhecidas como soft skills, complementam as hard skills. Enquanto as hard skills podem ser medidas e ensinadas com mais facilidade, as soft skills estão relacionadas ao comportamento, à forma de pensar e de se relacionar com os outros.</p>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>1. Colaboração: o Coração do Desenvolvimento Ágil</h2>
+                <img src="img/img2.jpg" alt="Equipe colaborando em um quadro branco.">
+                
+                <p>No ambiente de Tl, especialmente em projetos que usam metodologias ágeis (Scrum, Kanban), o trabalho não é solitário. A colaboração é fundamental para:</p>
+                <ul>
+                    <li><strong>Sincronização de Equipes:</strong> Garantir que desenvolvedores, QAs, designers e gerentes de produto estejam alinhados em objetivos e prazos.</li>
+                    <li><strong>Revisão de Código (Code Review):</strong> Participar ativamente, oferecendo e recebendo feedback construtivo para garantir a qualidade do código.</li>
+                    <li><strong>Solução Conjunta de Problemas:</strong> Em vez de "o meu erro" ou "o seu erro", a mentalidade deve ser "o nosso desafio".</li>
+                </ul>
+                <p>Colaboração não é apenas 'dividir tarefas', mas sim compartilhar a responsabilidade e o conhecimento em prol de um objetivo comum.</p>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>2. Comunicação: Traduzindo o Código para o Mundo Real</h2>
+                <img src="img/img3.avif" alt="Pessoas em uma reunião de negócios discutindo ideias.">
+                
+                <p>Muitos pensam que a comunicação em Tl se resume a falar com outros desenvolvedores. No entanto, o desafio real é:</p>
+                <ul>
+                    <li><strong>Comunicação Interdisciplinar:</strong> Traduzir termos técnicos complexos (como API, deployment) para stakeholders não-técnicos (clientes, marketing).</li>
+                    <li><strong>Comunicação Escrita Clara:</strong> Documentar o código, escrever tickets (Jira, Trello) e e-mails de forma concisa e clara.</li>
+                    <li><strong>Escuta Ativa:</strong> Compreender profundamente o problema do cliente ou o requisito do negócio antes de começar a codificar a solução.</li>
+                </ul>
+                <p>Um código limpo é essencial, mas a comunicação clara é o que transforma a solução técnica em valor de negócio.</p>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>3. Inteligência Emocional: Gerenciando Pressão e Fracasso</h2>
+                <img src="img/img4.jpeg" alt="Pessoa calma e focada, representando inteligência emocional.">
+                
+                <p>A área de tecnologia lida constantemente com bugs, deadlines apertados e a frustração de um código que não funciona. A inteligência emocional permite:</p>
+                <ul>
+                    <li><strong>Resiliência:</strong> Lidar com a frustração de passar horas em um erro e manter a calma para encontrar a solução.</li>
+                    <li><strong>Empatia:</strong> Entender o estresse ou a pressão de um colega e saber como interagir de forma positiva.</li>
+                    <li><strong>Autoconhecimento:</strong> Reconhecer os próprios limites, saber quando pedir ajuda e gerenciar o tempo para evitar o burnout.</li>
+                </ul>
+                <p>Ela é o 'sistema de resfriamento' do profissional. Permite transformar o pânico em um plano de ação calmo e eficiente.</p>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>4. Organização: Produtividade Pessoal e do Time</h2>
+                <img src="img/img5.jpeg" alt="Mesa de trabalho organizada com notas adesivas e um quadro kanban.">
+                
+                <p>Em projetos complexos, a falta de organização não afeta apenas a pessoa, mas todo o fluxo de trabalho. Organização em Tl envolve:</p>
+                <ul>
+                    <li><strong>Gestão de Tarefas (Time Management):</strong> Priorizar o que é urgente e o que é importante.</li>
+                    <li><strong>Organização do Código:</strong> Escrever código limpo, modular e com boa documentação interna, facilitando a manutenção futura.</li>
+                    <li><strong>Organização de Documentação:</strong> Manter a documentação do projeto (requisitos, diagramas) atualizada e acessível a todos.</li>
+                </ul>
+                <p>A organização vai além de manter a mesa limpa; é a habilidade de estruturar o trabalho e o fluxo de informação.</p>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>Como Desenvolver Suas Soft Skills na Prática</h2>
+                
+                <h3>Colaboração</h3>
+                <ul>
+                    <li><strong>Prática:</strong> Participe ativamente de Code Reviews.</li>
+                    <li><strong>Dica:</strong> Ao dar feedback, foque no código e não na pessoa ("Sugiro mudar a lógica desta função..." em vez de "Você errou nesta função...").</li>
+                </ul>
+
+                <h3>Comunicação</h3>
+                <ul>
+                    <li><strong>Prática:</strong> Escreva um resumo de 5 linhas sobre o que você fez no dia.</li>
+                    <li><strong>Dica:</strong> Antes de falar com um não-técnico, ensaie mentalmente como você explicaria o conceito sem usar jargões.</li>
+                </ul>
+
+                <h3>Inteligência Emocional</h3>
+                <ul>
+                    <li><strong>Prática:</strong> Tire 5 minutos para respirar e se afastar do teclado após encontrar um bug frustrante.</li>
+                    <li><strong>Dica:</strong> Peça feedback sobre seu comportamento em momentos de pressão.</li>
+                </ul>
+
+                <h3>Organização</h3>
+                <ul>
+                    <li><strong>Prática:</strong> Adote uma ferramenta de gestão de tarefas (como Trello ou Notion) para gerenciar seus próprios estudos.</li>
+                    <li><strong>Dica:</strong> Separe 30 minutos ao final da semana para organizar seu ambiente digital.</li>
+                </ul>
+            </section>
+
+            <section class="card fade-in-section">
+                <h2>O Futuro é Híbrido!</h2>
+                <img src="img/img6.jpg" alt="Pessoa olhando para um horizonte de crescimento profissional.">
+                
+                <p>Se no passado o programador podia ser visto como um "gênio solitário", o futuro da tecnologia demanda um profissional híbrido: alguém que domina a sintaxe de uma linguagem (Hard Skills) e também a complexa sintaxe das relações humanas (Soft Skills).</p>
+                <p><strong>As Hard Skills abrem a porta, mas são as Soft Skills que constroem a carreira e garantem o avanço para posições de liderança.</strong></p>
+                <p>Invista em ambas as habilidades e prepare-se para ser um profissional de tecnologia completo.</p>
+            </section>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>@Aplicar técnicas de comunicação profissional e produção de conteúdo</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. LÓGICA DO DARK MODE ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            // Verifica a preferência salva no localStorage
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+            }
+
+            // Adiciona o evento de clique ao botão
+            themeToggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                // Salva a preferência no localStorage
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // --- 2. LÓGICA DA ANIMAÇÃO DE SCROLL (FADE-IN) ---
+            const sectionsToAnimate = document.querySelectorAll('.fade-in-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        // Quando a seção está 10% visível
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            // Para de observar o elemento após a animação
+                            observer.unobserve(entry.target); 
+                        }
+                    });
+                }, { threshold: 0.1 }); // 0.1 = 10%
+
+                // Observa cada seção
+                sectionsToAnimate.forEach(section => {
+                    observer.observe(section);
+                });
+            } else {
+                // Fallback para navegadores antigos: apenas mostra tudo
+                sectionsToAnimate.forEach(section => {
+                    section.classList.add('is-visible');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
